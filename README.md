@@ -14,6 +14,21 @@ From-scratch PyTorch implementations of physics-informed neural networks for par
 | `three.py` | Fit an oscillatory function | Shallow vs deep networks across widths 10–1000, 10 seeds each, mean ± std relative L2 error, and a small-data (20 points) comparison |
 | `exp1.ipynb` | Notebook version of the experiments | — |
 
+## Lagging heat transport: DWE and phase-lagging equations → [`dwe_ple/`](dwe_ple/)
+
+Research code for two non-Fourier heat transport models (Su & Dai 2006):
+- **The damped wave equation (DWE)**
+- **The phase-lagging equation (PLE)**, a delay PDE, with and without a source term
+
+Both are solved at three lag values with hard-constrained PINNs, RAD sampling and Adam → L-BFGS training. Five networks are compared on the same pipeline: Tanh MLP, SIREN, RepNN, a Tanh + KAN hybrid and KAN-only.
+
+**Results so far:**
+- Tanh and RepNN reach relative L2 errors of about 2e-5 to 2e-4.
+- The Hybrid gets close to Tanh with 13× fewer parameters.
+- Each result comes from a single seed, and the networks are not parameter-matched.
+
+See [`dwe_ple/README.md`](dwe_ple/README.md) for the equations, the full result tables and these caveats.
+
 ## How a PINN is trained here
 
 1. The network takes `(x, t)` and outputs `u(x, t)`.
